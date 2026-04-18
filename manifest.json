@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Threads Auto-Refresh",
+  "version": "0.1.0",
+  "description": "Periodically soft-refreshes the Threads notifications tab in the background.",
+  "permissions": ["alarms", "tabs", "storage"],
+  "host_permissions": ["https://www.threads.com/activity*"],
+  "action": { "default_popup": "popup.html", "default_title": "Threads Auto-Refresh" }
+}
