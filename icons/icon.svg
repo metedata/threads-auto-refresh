@@ -13,13 +13,19 @@
   <rect width="128" height="128" rx="28" fill="url(#bg)"/>
   <circle cx="64" cy="64" r="56" fill="url(#glow)"/>
 
-  <path d="M 96 64 A 32 32 0 1 1 64 32"
-        stroke="#ffffff"
-        stroke-width="12"
+  <text x="64" y="88"
+        text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, Helvetica, Arial, sans-serif"
+        font-size="72"
+        font-weight="700"
+        fill="#ffffff"
+        letter-spacing="-2">@</text>
+
+  <path d="M 102 64 A 38 38 0 1 1 64 26"
+        stroke="#5b9bff"
+        stroke-width="6"
         fill="none"
         stroke-linecap="round"/>
 
-  <polygon fill="#ffffff" points="58,14 94,32 58,50"/>
-
-  <circle cx="64" cy="64" r="4" fill="#5b9bff"/>
+  <polygon fill="#5b9bff" points="56,14 90,26 58,40"/>
 </svg>
