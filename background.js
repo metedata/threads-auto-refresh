@@ -33,6 +33,7 @@ async function refreshOneTab(tab) {
   try {
     response = await chrome.tabs.sendMessage(tab.id, { type: 'soft-refresh' });
   } catch {
+    // Content script not ready (tab still loading, or just navigated). Try again next tick.
     return;
   }
 
@@ -72,5 +73,5 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name !== ALARM_NAME) return;
-  handleTick();
+  handleTick().catch(() => {});
 });
