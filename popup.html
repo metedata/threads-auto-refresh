@@ -1,7 +1,37 @@
 <!doctype html>
 <html>
-  <head><meta charset="utf-8"><title>Threads Auto-Refresh</title></head>
-  <body style="font-family: system-ui; padding: 12px; min-width: 220px;">
-    <p>Placeholder — settings UI comes in Task 5.</p>
+  <head>
+    <meta charset="utf-8">
+    <title>Threads Auto-Refresh</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <h1>Threads Auto-Refresh</h1>
+
+    <label class="toggle">
+      <input type="checkbox" id="enabled">
+      <span>Enabled</span>
+    </label>
+
+    <fieldset id="interval-group">
+      <legend>Interval</legend>
+      <label><input type="radio" name="preset" value="30s"> 30 seconds</label>
+      <label><input type="radio" name="preset" value="1m"> 1 minute</label>
+      <label><input type="radio" name="preset" value="5m"> 5 minutes</label>
+      <label class="custom">
+        <input type="radio" name="preset" value="custom">
+        Custom:
+        <input type="number" id="custom-seconds" min="30" step="1" disabled>
+        <span>sec</span>
+      </label>
+    </fieldset>
+
+    <p class="status">
+      <span id="last-refresh">Last refresh: never</span>
+    </p>
+    <p class="warning" id="fallback-warning" hidden></p>
+
+    <script src="lib.js"></script>
+    <script src="popup.js"></script>
   </body>
 </html>
