@@ -1,31 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1c1c1c"/>
-      <stop offset="100%" stop-color="#050505"/>
+      <stop offset="0%" stop-color="#1d1d1f"/>
+      <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="48%" r="55%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    <radialGradient id="dot" cx="32%" cy="28%" r="85%">
+      <stop offset="0%" stop-color="#8bc2ff"/>
+      <stop offset="60%" stop-color="#4a9eff"/>
+      <stop offset="100%" stop-color="#2563eb"/>
     </radialGradient>
+    <filter id="dotShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="2"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
 
   <rect width="128" height="128" rx="28" fill="url(#bg)"/>
-  <circle cx="64" cy="64" r="56" fill="url(#glow)"/>
 
-  <text x="64" y="88"
-        text-anchor="middle"
-        font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, Helvetica, Arial, sans-serif"
-        font-size="72"
-        font-weight="700"
-        fill="#ffffff"
-        letter-spacing="-2">@</text>
+  <text x="64" y="98" text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif"
+        font-size="108" font-weight="700" fill="#ffffff"
+        letter-spacing="-4">@</text>
 
-  <path d="M 102 64 A 38 38 0 1 1 64 26"
-        stroke="#5b9bff"
-        stroke-width="6"
-        fill="none"
-        stroke-linecap="round"/>
-
-  <polygon fill="#5b9bff" points="56,14 90,26 58,40"/>
+  <g filter="url(#dotShadow)">
+    <circle cx="98" cy="30" r="16" fill="url(#dot)"/>
+    <circle cx="92" cy="24" r="4" fill="#ffffff" fill-opacity="0.55"/>
+  </g>
 </svg>
