@@ -38,7 +38,7 @@ async function refreshOneTab(tab) {
   }
 
   if (response && response.ok) {
-    await chrome.storage.local.set({ lastRefreshAt: Date.now() });
+    await chrome.storage.local.set({ lastRefreshAt: Date.now(), lastFallbackAt: null });
     return;
   }
 
