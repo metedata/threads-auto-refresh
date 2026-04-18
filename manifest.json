@@ -5,5 +5,12 @@
   "description": "Periodically soft-refreshes the Threads notifications tab in the background.",
   "permissions": ["alarms", "tabs", "storage"],
   "host_permissions": ["https://www.threads.com/activity*"],
-  "action": { "default_popup": "popup.html", "default_title": "Threads Auto-Refresh" }
+  "action": { "default_popup": "popup.html", "default_title": "Threads Auto-Refresh" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.threads.com/activity*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
 }
